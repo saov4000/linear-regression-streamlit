@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Previsão de Imóveis</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      width: 90%;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🏠 Previsão de Imóvel</h2>
+
+  <form method="POST">
+    <input type="number" name="area" placeholder="Área (m²)" required>
+    <input type="number" name="quartos" placeholder="Quartos" required>
+    <input type="number" name="banheiros" placeholder="Banheiros" required>
+    <input type="number" name="vagas" placeholder="Vagas" required>
+
+    <button type="submit">Prever Preço</button>
+  </form>
+
+  {% if resultado %}
+    <h3>💰 Preço estimado: R$ {{ resultado }}</h3>
+  {% endif %}
+</div>
+
+</body>
+</html>
